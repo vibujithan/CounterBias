@@ -4,9 +4,6 @@ import torchvision.transforms.functional as F
 from mpl_toolkits.axes_grid1 import ImageGrid
 from torchvision.utils import make_grid
 
-plt.rcParams["savefig.bbox"] = 'tight'
-
-
 def show(imgs):
     if not isinstance(imgs, list):
         imgs = [imgs]
@@ -24,7 +21,7 @@ def grid_show(imgs, nrows=32):
 
 def img_grid(img_list, rows=1, cols=12, cmap='gray', clim=None, titles=[]):
     fig = plt.figure()
-    grid = ImageGrid(fig, 111, nrows_ncols=(rows, cols), axes_pad=0.1)
+    grid = ImageGrid(fig, 111, nrows_ncols=(rows, cols), axes_pad=0.5)
 
     for i, (ax, im) in enumerate(zip(grid, img_list)):
         ax.imshow(im, clim=clim, cmap=cmap)
